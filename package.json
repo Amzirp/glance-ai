@@ -1,0 +1,35 @@
+{
+  "name": "glance-ai",
+  "version": "1.0.0",
+  "description": "AI screen assistant — trigger-word activated, reads your screen and answers questions",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:main\"",
+    "dev:renderer": "vite renderer",
+    "dev:main": "tsc -p tsconfig.main.json -w",
+    "start": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "build:renderer": "vite build renderer",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build": "npm run build:renderer && npm run build:main",
+    "package": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.glanceai.app",
+    "productName": "GlanceAI",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "renderer/dist/**/*"]
+  }
+}

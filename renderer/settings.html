@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlanceAI — Settings</title>
+  <link rel="stylesheet" href="./src/settings.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-logo">◑</div>
+      <div>
+        <h1>GlanceAI</h1>
+        <p class="hero-sub">trigger-word AI assistant that reads your screen</p>
+      </div>
+      <div class="listen-pill" id="listen-pill">
+        <span class="listen-dot" id="listen-dot"></span>
+        <span id="listen-label">voice off</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>connection</h2>
+        <label class="field">
+          <span>API key</span>
+          <input id="apiKey" type="password" placeholder="sk-or-... / sk-..." />
+          <small>OpenRouter or any OpenAI-compatible vision endpoint. Stored locally.</small>
+        </label>
+
+        <label class="field">
+          <span>base URL</span>
+          <input id="baseUrl" placeholder="https://openrouter.ai/api/v1" />
+        </label>
+
+        <label class="field">
+          <span>vision model</span>
+          <input id="model" placeholder="google/gemini-2.0-flash-001" />
+          <small>Must support image input. Examples below.</small>
+          <div class="chips" id="model-chips"></div>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>activation</h2>
+        <label class="field">
+          <span>trigger word</span>
+          <input id="triggerWord" placeholder="oracle" />
+          <small>Say this word out loud to capture & answer (voice must be on).</small>
+        </label>
+
+        <label class="field">
+          <span>global hotkey</span>
+          <input id="hotkey" placeholder="CommandOrControl+Shift+Space" />
+          <small>Always works, even without a microphone.</small>
+        </label>
+
+        <label class="toggle">
+          <input id="voiceEnabled" type="checkbox" />
+          <span class="slider"></span>
+          <span class="toggle-label">listen for trigger word (microphone)</span>
+        </label>
+
+        <label class="field">
+          <span>speech language</span>
+          <select id="language">
+            <option value="en-US">English (US)</option>
+            <option value="ru-RU">Русский</option>
+            <option value="es-ES">Español</option>
+            <option value="de-DE">Deutsch</option>
+            <option value="fr-FR">Français</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>behaviour</h2>
+        <label class="field">
+          <span>system prompt</span>
+          <textarea id="systemPrompt" rows="5"></textarea>
+        </label>
+
+        <label class="field">
+          <span>max screenshot width (px)</span>
+          <input id="maxWidth" type="number" min="640" max="4096" step="64" />
+          <small>Lower = cheaper & faster. 1600 is a good balance.</small>
+        </label>
+      </section>
+
+      <div id="heard" class="heard"></div>
+    </main>
+
+    <footer class="footer">
+      <span id="save-status" class="save-status"></span>
+      <button id="test-btn" class="btn ghost">test capture</button>
+      <button id="save-btn" class="btn primary">save</button>
+    </footer>
+  </div>
+  <script type="module" src="./src/settings.ts"></script>
+</body>
+</html>

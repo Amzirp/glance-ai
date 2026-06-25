@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlanceAI</title>
+  <link rel="stylesheet" href="./src/overlay.css" />
+</head>
+<body>
+  <div id="overlay" class="overlay">
+    <div class="overlay-header" id="drag-handle">
+      <div class="brand">
+        <span class="dot" id="status-dot"></span>
+        <span class="brand-name">GlanceAI</span>
+      </div>
+      <div class="header-actions">
+        <button id="settings-btn" class="icon-btn" title="settings">⚙</button>
+        <button id="hide-btn" class="icon-btn" title="hide">✕</button>
+      </div>
+    </div>
+
+    <div class="overlay-body">
+      <div id="status-line" class="status-line">press your hotkey or say the trigger word</div>
+      <div id="answer" class="answer"></div>
+    </div>
+
+    <div class="overlay-footer">
+      <input id="ask-input" class="ask-input" placeholder="ask about the screen…" />
+      <button id="ask-btn" class="ask-btn">↵</button>
+    </div>
+  </div>
+  <script type="module" src="./src/overlay.ts"></script>
+</body>
+</html>
